@@ -37,5 +37,11 @@ body {
 }
 
 .hero-swiper .swiper-pagination {
-  bottom: 36px !important;
+  bottom: 16px !important;
+}
+
+@media (min-width: 640px) {
+  .hero-swiper .swiper-pagination {
+    bottom: 36px !important;
+  }
 }

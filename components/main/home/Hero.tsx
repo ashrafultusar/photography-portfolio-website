@@ -36,11 +36,11 @@ const Hero: React.FC<HeroProps> = ({ data }) => {
     data?.images && data.images.length > 0 ? data.images : defaultImages;
 
   return (
-    <section
-      className="relative w-full h-screen overflow-hidden font-serif"
+    <div
+      className="relative w-full mt-[72px] h-[54svh] min-h-[360px] max-h-[460px] sm:h-auto sm:aspect-video sm:min-h-[400px] sm:max-h-[calc(100svh-72px)] lg:aspect-auto lg:h-[calc(100svh-72px)] lg:min-h-[500px] lg:max-h-[56.25vw] overflow-hidden font-serif bg-neutral-950"
       aria-label="Hero Image Slider"
     >
-      {/* Full-screen Swiper slider */}
+      {/* Full-width 16:9 responsive Swiper slider */}
       <Swiper
         modules={[Autoplay, Pagination, EffectFade]}
         autoplay={{ delay: 3500, disableOnInteraction: false }}
@@ -51,48 +51,55 @@ const Hero: React.FC<HeroProps> = ({ data }) => {
             "swiper-pagination-bullet-active custom-bullet-active",
         }}
         effect="fade"
+        fadeEffect={{ crossFade: true }}
         speed={1000}
-        loop={true}
+        loop={images.length > 1}
         className="w-full h-full hero-swiper"
       >
         {images.map((image, index) => (
-          <SwiperSlide key={index} className="relative w-full h-full">
+          <SwiperSlide
+            key={index}
+            className="relative w-full h-full bg-neutral-950 overflow-hidden"
+          >
             <Image
-              src={getOptimizedImageUrl(image.src, 1600)}
+              src={getOptimizedImageUrl(image.src, 1920)}
               alt={image.alt || title}
               fill
-              /* Only first image gets priority for fast LCP */
-              priority={index === 0}
+              /* Only first image gets preload for fast LCP */
+              preload={index === 0}
               sizes="100vw"
               quality={80}
               className="object-cover object-center"
             />
             {/* Dark overlay */}
-            <div className="absolute inset-0 bg-black/30" aria-hidden="true" />
+            <div
+              className="absolute inset-0 bg-black/30 pointer-events-none"
+              aria-hidden="true"
+            />
           </SwiperSlide>
         ))}
       </Swiper>
 
       {/* Hero text overlay */}
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
-        <p className="text-xs md:text-sm tracking-[0.4em] uppercase text-yellow-400 mb-4 font-sans font-semibold">
+      <div className="absolute inset-0 pt-6 pb-12 sm:pt-8 sm:pb-16 z-10 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+        <p className="text-[11px] sm:text-xs md:text-sm tracking-[0.35em] sm:tracking-[0.4em] uppercase text-yellow-400 mb-2 sm:mb-4 font-sans font-semibold">
           {subtitle}
         </p>
-        <h1 className="text-5xl md:text-7xl xl:text-8xl font-serif font-light text-yellow-400 leading-tight drop-shadow-md">
+        <h1 className="text-4xl sm:text-5xl md:text-7xl xl:text-8xl font-serif font-light text-yellow-400 leading-tight drop-shadow-md">
           {title}
         </h1>
-        <div className="w-16 h-px bg-yellow-400 my-6" />
-        <p className="text-base md:text-lg text-slate-200 font-sans font-light max-w-md">
+        <div className="w-16 h-px bg-yellow-400 my-4 sm:my-6" />
+        <p className="text-sm sm:text-base md:text-lg text-slate-200 font-sans font-light max-w-md">
           {description}
         </p>
         <a
           href={buttonLink}
-          className="pointer-events-auto mt-10 px-10 py-3.5 bg-yellow-400 hover:bg-yellow-500 text-slate-950 text-xs tracking-widest uppercase font-sans font-bold transition-all duration-300 rounded-sm shadow-xl shadow-yellow-500/10"
+          className="pointer-events-auto mt-6 sm:mt-8 lg:mt-10 px-8 sm:px-10 py-3 sm:py-3.5 bg-yellow-400 hover:bg-yellow-500 text-slate-950 text-xs tracking-widest uppercase font-sans font-bold transition-all duration-300 rounded-sm shadow-xl shadow-yellow-500/10"
         >
           {buttonText}
         </a>
       </div>
-    </section>
+    </div>
   );
 };
 
